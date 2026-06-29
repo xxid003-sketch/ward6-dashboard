@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>หอผู้ป่วยพิเศษศัลยกรรม ชั้น 6 — Productivity 2569</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun',sans-serif;font-size:13px;background:#F4F6FA;color:#1a1a2e;min-height:100vh}
+.dash{max-width:1100px;margin:0 auto;padding:1.5rem 1rem}
+/* Header */
+.hdr{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:14px 18px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.hdr-icon{width:42px;height:42px;background:#EBF3FF;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hdr-icon svg{width:22px;height:22px;stroke:#2563EB;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hdr-t{font-size:17px;font-weight:600;color:#1a1a2e;line-height:1.2}
+.hdr-s{font-size:11px;color:#6B7280;margin-top:2px}
+.badge{margin-left:auto;background:#EBF3FF;color:#2563EB;font-size:12px;font-weight:500;padding:5px 14px;border-radius:20px;white-space:nowrap}
+/* Section label */
+.sec{font-size:11px;font-weight:600;color:#2563EB;border-left:3px solid #2563EB;padding-left:8px;margin:18px 0 10px;letter-spacing:.3px}
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ki{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.ki svg{width:15px;height:15px;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ib{background:#EBF3FF}.ib svg{stroke:#2563EB}
+.ig{background:#ECFDF5}.ig svg{stroke:#059669}
+.iw{background:#FFFBEB}.iw svg{stroke:#D97706}
+.ip{background:#F5F3FF}.ip svg{stroke:#7C3AED}
+.kl{font-size:10px;color:#6B7280;margin-bottom:4px;line-height:1.3}
+.kv{font-size:23px;font-weight:600;color:#1a1a2e;line-height:1}
+.ku{font-size:10px;color:#9CA3AF;margin-left:2px}
+.ks{font-size:10px;margin-top:4px}
+.g{color:#059669}.w{color:#D97706}.r{color:#DC2626}
+/* Charts */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.charts-grid{grid-template-columns:1fr}}
+.cc{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ct{font-size:11px;font-weight:500;color:#374151;margin-bottom:8px}
+/* Table */
+.tbl-wrap{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11px;min-width:750px}
+th{color:#9CA3AF;padding:5px 7px;font-weight:400;border-bottom:1px solid #F3F4F6;text-align:right;white-space:nowrap;font-size:10px}
+th:first-child{text-align:left}
+td{padding:5px 7px;color:#1a1a2e;border-bottom:1px solid #F3F4F6;text-align:right;white-space:nowrap}
+td:first-child{text-align:left;color:#374151;font-weight:500}
+.sum-row td{background:#F9FAFB;font-weight:600;border-top:2px solid #E5E7EB}
+.sum-row td:first-child{color:#2563EB}
+tr:hover:not(.sum-row) td{background:#F9FAFB}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:500}
+.pg{background:#ECFDF5;color:#059669}
+.pw{background:#FFFBEB;color:#D97706}
+.pr{background:#FEF2F2;color:#DC2626}
+.no-data{color:#D1D5DB;font-style:italic}
+/* Footer */
+.footer{text-align:center;font-size:10px;color:#9CA3AF;margin-top:20px;padding-bottom:10px}
+</style>
+</head>
+<body>
+<div class="dash">
+
+<div class="hdr">
+  <div class="hdr-icon">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+  </div>
+  <div>
+    <div class="hdr-t">หอผู้ป่วยพิเศษศัลยกรรม ชั้น 6</div>
+    <div class="hdr-s">Productivity ผู้ป่วยใน/ผู้ป่วยหนัก · ข้อมูลรายเดือน ปีงบประมาณ 2569</div>
+  </div>
+  <div class="badge">ปี 2569</div>
+</div>
+
+<div class="sec">ภาพรวมปี (เฉลี่ยเดือนที่มีข้อมูล)</div>
+<div class="kpi-grid" id="kpiGrid"></div>
+
+<div class="sec">กราฟรายเดือน</div>
+<div class="charts-grid">
+  <div class="cc"><div class="ct">อัตราครองเตียง (%) รายเดือน</div><canvas id="c1" height="160"></canvas></div>
+  <div class="cc"><div class="ct">Product RN (ไม่รวมหัวหน้า) รายเดือน</div><canvas id="c2" height="160"></canvas></div>
+  <div class="cc"><div class="ct">ผู้ป่วยต่อวัน (เฉลี่ย) รายเดือน</div><canvas id="c3" height="160"></canvas></div>
+  <div class="cc"><div class="ct">สัดส่วนประเภทผู้ป่วย (สะสม)</div><canvas id="c4" height="160"></canvas></div>
+</div>
+
+<div class="sec">ตารางรายเดือน</div>
+<div class="tbl-wrap">
+<table>
+  <thead><tr>
+    <th>เดือน</th><th>RN</th><th>PN</th><th>NA</th>
+    <th>ป.1</th><th>ป.2</th><th>ป.3</th><th>ป.4</th>
+    <th>รวม/วัน</th><th>ครองเตียง%</th>
+    <th>ชม.พยาบาล</th><th>ชม./ราย</th>
+    <th>NHPPV</th><th>Prod.RN</th><th>Prod.เฉลี่ย</th><th>FTE</th>
+  </tr></thead>
+  <tbody id="tbody"></tbody>
+</table>
+</div>
+
+<div class="footer">โรงพยาบาลพุทธโสธร · อัปเดต ปีงบประมาณ 2569</div>
+</div>
+
+<script>
+const DATA = [
+  {m:'ต.ค.-68',rn:9.35,pn:2.45,na:2.58,t1:85,t2:416,t3:530,t4:195,total:13.62,occ:90.81,nh:63.18,nhpr:14.38,nhppv:4.64,prodRN:108.03,prodAvg:72.94,fte:14.28,ok:true},
+  {m:'พ.ย.-68',rn:9.33,pn:2.50,na:2.43,t1:81,t2:330,t3:473,t4:196,total:12.00,occ:82.67,nh:56.63,nhpr:14.63,nhppv:4.72,prodRN:97.09,prodAvg:65.81,fte:12.80,ok:true},
+  {m:'ธ.ค.-68',rn:9.35,pn:2.45,na:2.55,t1:81,t2:328,t3:420,t4:119,total:10.53,occ:70.22,nh:47.22,nhpr:13.90,nhppv:4.48,prodRN:80.73,prodAvg:54.59,fte:10.67,ok:true},
+  {m:'ม.ค.-69',rn:9.23,pn:2.45,na:2.48,t1:84,t2:357,t3:423,t4:144,total:11.20,occ:74.67,nh:50.52,nhpr:13.98,nhppv:4.51,prodRN:87.73,prodAvg:59.22,fte:11.42,ok:true},
+  {m:'ก.พ.-69',rn:8.00,pn:2.75,na:1.89,t1:66,t2:362,t3:525,t4:114,total:11.98,occ:79.85,nh:55.81,nhpr:14.44,nhppv:4.66,prodRN:113.89,prodAvg:73.92,fte:12.61,ok:true},
+  {m:'มี.ค.-69',rn:9.23,pn:3.13,na:1.84,t1:97,t2:421,t3:552,t4:114,total:13.16,occ:87.70,nh:58.20,nhpr:13.72,nhppv:4.42,prodRN:101.08,prodAvg:68.12,fte:13.15,ok:true},
+  {m:'เม.ย.-69',rn:9.23,pn:3.07,na:1.63,t1:78,t2:387,t3:558,t4:139,total:12.92,occ:86.15,nh:59.32,nhpr:14.23,nhppv:4.59,prodRN:102.93,prodAvg:70.31,fte:13.41,ok:true},
+  {m:'พ.ค.-69',rn:8.90,pn:2.90,na:2.03,t1:68,t2:374,t3:693,t4:136,total:14.12,occ:94.15,nh:66.39,nhpr:14.57,nhppv:4.70,prodRN:120.01,prodAvg:79.94,fte:15.00,ok:true},
+  {m:'มิ.ย.-69',rn:8.03,pn:2.35,na:1.68,t1:74,t2:457,t3:425,t4:69,total:11.39,occ:75.93,nh:48.30,nhpr:13.15,nhppv:4.24,prodRN:98.11,prodAvg:66.01,fte:10.91,ok:true},
+  {m:'ก.ค.-69',rn:1.94,pn:0.74,na:0.48,t1:0,t2:0,t3:0,t4:0,total:0,occ:0,nh:0,nhpr:0,nhppv:0,prodRN:0,prodAvg:0,fte:0,ok:false},
+  {m:'ส.ค.-69',rn:1.94,pn:0.74,na:0.48,t1:0,t2:0,t3:0,t4:0,total:0,occ:0,nh:0,nhpr:0,nhppv:0,prodRN:0,prodAvg:0,fte:0,ok:false},
+  {m:'ก.ย.-69',rn:2.00,pn:0.74,na:0.48,t1:0,t2:0,t3:0,t4:0,total:0,occ:0,nh:0,nhpr:0,nhppv:0,prodRN:0,prodAvg:0,fte:0,ok:false},
+];
+const SUM={rn:7,pn:2,na:2,t1:714,t2:3432,t3:4599,t4:1226,total:9.12,occ:61.11,nh:42.94,nhpr:14.13,nhppv:4.71,prodRN:98.76,prodAvg:64.20,fte:9.70};
+
+const real=DATA.filter(d=>d.ok);
+function avg(k){return real.reduce((a,d)=>a+d[k],0)/real.length;}
+function pill(v,lo,hi){const c=v>=hi?'pg':v>=lo?'pw':'pr';return `<span class="pill ${c}">${v.toFixed(2)}</span>`;}
+function cls(v,lo,hi){return v>=hi?'g':v>=lo?'w':'r';}
+
+const gc='rgba(0,0,0,0.05)', tc='#9CA3AF';
+
+// KPI icons (inline SVG paths)
+const icons = {
+  bed:'<polyline points="2 20 2 10"/><polyline points="22 20 22 10"/><path d="M2 14h20"/><rect x="6" y="6" width="12" height="8" rx="2"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  chart:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  steth:'<path d="M4.5 12.5a8 8 0 0 0 8 7.963"/><path d="M4.5 12.5V7a2.5 2.5 0 0 1 5 0v5.5"/><circle cx="17" cy="17" r="3"/><path d="M12.5 20.463V17"/>',
+  activity:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+};
+
+const kpis=[
+  {ic:'ib',icon:icons.bed,lbl:'อัตราครองเตียง (เฉลี่ย)',val:avg('occ').toFixed(2),unit:'%',sub:`สูงสุด ${Math.max(...real.map(d=>d.occ)).toFixed(2)}% / ต่ำสุด ${Math.min(...real.map(d=>d.occ)).toFixed(2)}%`,cc:cls(avg('occ'),80,95)},
+  {ic:'ig',icon:icons.users,lbl:'ผู้ป่วยต่อวัน (เฉลี่ย)',val:avg('total').toFixed(2),unit:'ราย',sub:'เตียง 15 เตียง',cc:''},
+  {ic:'ip',icon:icons.chart,lbl:'Product RN (ไม่รวมหน.)',val:avg('prodRN').toFixed(2),unit:'',sub:'เป้า ≥ 100',cc:cls(avg('prodRN'),90,110)},
+  {ic:'iw',icon:icons.clock,lbl:'NHPPV เฉลี่ย',val:avg('nhppv').toFixed(2),unit:'',sub:'ชม.พยาบาล/ผู้ป่วย',cc:''},
+  {ic:'ib',icon:icons.steth,lbl:'RN เฉลี่ยต่อวัน',val:avg('rn').toFixed(2),unit:'คน',sub:`PN ${avg('pn').toFixed(2)} · NA ${avg('na').toFixed(2)}`,cc:''},
+  {ic:'ig',icon:icons.activity,lbl:'Productivity เฉลี่ย',val:avg('prodAvg').toFixed(2),unit:'',sub:'รวมทุกระดับ',cc:cls(avg('prodAvg'),60,75)},
+];
+document.getElementById('kpiGrid').innerHTML=kpis.map(k=>`<div class="kpi">
+  <div class="ki ${k.ic}"><svg viewBox="0 0 24 24">${k.icon}</svg></div>
+  <div class="kl">${k.lbl}</div>
+  <div><span class="kv">${k.val}</span><span class="ku"> ${k.unit}</span></div>
+  <div class="ks ${k.cc}">${k.sub}</div>
+</div>`).join('');
+
+const labels=DATA.map(d=>d.m);
+const mkBar=(id,data,lo,hi)=>{
+  const bc=data.map(v=>v===0?'#E5E7EB':v>=hi?'#059669':v>=lo?'#D97706':'#DC2626');
+  new Chart(document.getElementById(id),{type:'bar',
+    data:{labels,datasets:[{data,backgroundColor:bc.map(c=>c+'66'),borderColor:bc,borderWidth:1.5,borderRadius:4}]},
+    options:{responsive:true,plugins:{legend:{display:false}},scales:{
+      x:{ticks:{color:tc,font:{size:9},maxRotation:45},grid:{color:gc}},
+      y:{ticks:{color:tc,font:{size:9}},grid:{color:gc}}
+    }}});
+};
+mkBar('c1',DATA.map(d=>d.occ),80,95);
+mkBar('c2',DATA.map(d=>d.prodRN),90,110);
+new Chart(document.getElementById('c3'),{type:'line',
+  data:{labels,datasets:[{data:DATA.map(d=>d.total),borderColor:'#7C3AED',backgroundColor:'#7C3AED22',borderWidth:2,pointRadius:3,tension:0.3,fill:true}]},
+  options:{responsive:true,plugins:{legend:{display:false}},scales:{
+    x:{ticks:{color:tc,font:{size:9},maxRotation:45},grid:{color:gc}},
+    y:{ticks:{color:tc,font:{size:9}},grid:{color:gc}}
+  }}});
+new Chart(document.getElementById('c4'),{type:'doughnut',
+  data:{labels:['ประเภท 1','ประเภท 2','ประเภท 3','ประเภท 4'],
+    datasets:[{data:[SUM.t1,SUM.t2,SUM.t3,SUM.t4],
+      backgroundColor:['#ECFDF5','#EBF3FF','#F0FDF4','#FFFBEB'],
+      borderColor:['#059669','#2563EB','#16A34A','#D97706'],borderWidth:2}]},
+  options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:10},color:'#6B7280',boxWidth:12}}}}});
+
+document.getElementById('tbody').innerHTML=DATA.map(d=>`<tr>
+  <td>${d.m}</td><td>${d.rn}</td><td>${d.pn}</td><td>${d.na}</td>
+  <td>${d.t1}</td><td>${d.t2}</td><td>${d.t3}</td><td>${d.t4}</td>
+  <td>${d.ok?d.total.toFixed(2):'<span class="no-data">-</span>'}</td>
+  <td>${d.ok?pill(d.occ,80,95):'<span class="no-data">-</span>'}</td>
+  <td>${d.ok?d.nh.toFixed(2):'<span class="no-data">-</span>'}</td>
+  <td>${d.ok?d.nhpr.toFixed(2):'<span class="no-data">-</span>'}</td>
+  <td>${d.ok?d.nhppv.toFixed(2):'<span class="no-data">-</span>'}</td>
+  <td>${d.ok?pill(d.prodRN,90,110):'<span class="no-data">-</span>'}</td>
+  <td>${d.ok?`<span class="${cls(d.prodAvg,60,75)}">${d.prodAvg.toFixed(2)}</span>`:'<span class="no-data">-</span>'}</td>
+  <td>${d.ok?d.fte.toFixed(2):'<span class="no-data">-</span>'}</td>
+</tr>`).join('')+`<tr class="sum-row">
+  <td>รวมปี 2568</td><td>${SUM.rn}</td><td>${SUM.pn}</td><td>${SUM.na}</td>
+  <td>${SUM.t1}</td><td>${SUM.t2}</td><td>${SUM.t3}</td><td>${SUM.t4}</td>
+  <td>${SUM.total.toFixed(2)}</td><td>${pill(SUM.occ,80,95)}</td>
+  <td>${SUM.nh.toFixed(2)}</td><td>${SUM.nhpr.toFixed(2)}</td>
+  <td>${SUM.nhppv.toFixed(2)}</td><td>${pill(SUM.prodRN,90,110)}</td>
+  <td class="${cls(SUM.prodAvg,60,75)}">${SUM.prodAvg.toFixed(2)}</td>
+  <td>${SUM.fte.toFixed(2)}</td>
+</tr>`;
+</script>
+</body>
+</html>
