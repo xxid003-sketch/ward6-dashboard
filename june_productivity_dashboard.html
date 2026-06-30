@@ -1,0 +1,150 @@
+<h2 class="sr-only">แดชบอร์ด Productivity ผู้ป่วยในเดือนมิถุนายน 2569 แสดงอัตราครองเตียง จำนวนผู้ป่วยแยกประเภท และ Productivity รายวัน</h2>
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin-bottom:1.5rem;">
+  <div style="background:var(--surface-1); border-radius:var(--radius); padding:1rem;">
+    <p style="font-size:13px; color:var(--text-secondary); margin:0 0 4px;">อัตราครองเตียงเฉลี่ย</p>
+    <p style="font-size:24px; font-weight:500; margin:0;" id="kpi-occ">-</p>
+  </div>
+  <div style="background:var(--surface-1); border-radius:var(--radius); padding:1rem;">
+    <p style="font-size:13px; color:var(--text-secondary); margin:0 0 4px;">ผู้ป่วยเฉลี่ย/วัน</p>
+    <p style="font-size:24px; font-weight:500; margin:0;" id="kpi-pt">-</p>
+  </div>
+  <div style="background:var(--surface-1); border-radius:var(--radius); padding:1rem;">
+    <p style="font-size:13px; color:var(--text-secondary); margin:0 0 4px;">Productivity เฉลี่ย</p>
+    <p style="font-size:24px; font-weight:500; margin:0;" id="kpi-prod">-</p>
+  </div>
+  <div style="background:var(--surface-1); border-radius:var(--radius); padding:1rem;">
+    <p style="font-size:13px; color:var(--text-secondary); margin:0 0 4px;">NHPPV เฉลี่ย</p>
+    <p style="font-size:24px; font-weight:500; margin:0;" id="kpi-nhppv">-</p>
+  </div>
+</div>
+
+<div style="font-size:13px; color:var(--text-secondary); margin-bottom:8px;">อัตราครองเตียงรายวัน (%)</div>
+<div style="position:relative; width:100%; height:220px; margin-bottom:2rem;">
+  <canvas id="occChart" role="img" aria-label="กราฟเส้นอัตราครองเตียงรายวันเดือนมิถุนายน">แสดงอัตราครองเตียงตั้งแต่วันที่ 1 ถึง 30 มิถุนายน เฉลี่ยประมาณ 80%</canvas>
+</div>
+
+<div style="display:flex; flex-wrap:wrap; gap:16px; margin-bottom:8px; font-size:12px; color:var(--text-secondary);">
+  <span style="display:flex; align-items:center; gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#2a78d6;"></span>ประเภท 1</span>
+  <span style="display:flex; align-items:center; gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#1baf7a;"></span>ประเภท 2</span>
+  <span style="display:flex; align-items:center; gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#eda100;"></span>ประเภท 3</span>
+  <span style="display:flex; align-items:center; gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#e34948;"></span>ประเภท 4</span>
+</div>
+<div style="position:relative; width:100%; height:240px; margin-bottom:2rem;">
+  <canvas id="typeChart" role="img" aria-label="กราฟแท่งสะสมจำนวนผู้ป่วยแยกประเภทรายวันเดือนมิถุนายน">แสดงจำนวนผู้ป่วยแยกตามประเภท 1 ถึง 4 ในแต่ละวันของเดือนมิถุนายน ประเภท 3 มีจำนวนมากที่สุด</canvas>
+</div>
+
+<div style="font-size:13px; color:var(--text-secondary); margin-bottom:8px;">Productivity เฉลี่ย (รวมทุกระดับ) รายวัน (%)</div>
+<div style="position:relative; width:100%; height:220px;">
+  <canvas id="prodChart" role="img" aria-label="กราฟเส้น Productivity เฉลี่ยรายวันเดือนมิถุนายน">แสดง Productivity เฉลี่ยรวมทุกระดับรายวัน เทียบกับเส้นเป้าหมาย 100%</canvas>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const days = [
+{d:1,rn:6,pn:2,na:1,t1:0,t2:7,t3:8,t4:0,total:5.00,occ:33.33,prod:41.82,nhppv:4.57},
+{d:2,rn:7,pn:2,na:0,t1:0,t2:8,t3:12,t4:1,total:7.00,occ:46.67,prod:58.94,nhppv:4.83},
+{d:3,rn:8,pn:2,na:2,t1:0,t2:8,t3:17,t4:2,total:9.00,occ:60.00,prod:62.50,nhppv:5.06},
+{d:4,rn:8,pn:3,na:1,t1:4,t2:6,t3:15,t4:2,total:9.00,occ:60.00,prod:55.17,nhppv:4.46},
+{d:5,rn:7,pn:1,na:2,t1:2,t2:6,t3:16,t4:0,total:8.00,occ:53.33,prod:59.52,nhppv:4.58},
+{d:6,rn:7,pn:1,na:2,t1:2,t2:17,t3:7,t4:0,total:8.67,occ:57.78,prod:53.57,nhppv:3.81},
+{d:7,rn:8,pn:1,na:3,t1:1,t2:23,t3:5,t4:0,total:9.67,occ:64.44,prod:49.68,nhppv:3.74},
+{d:8,rn:9,pn:3,na:3,t1:4,t2:21,t3:12,t4:0,total:12.33,occ:82.22,prod:53.48,nhppv:3.82},
+{d:9,rn:9,pn:3,na:2,t1:3,t2:22,t3:16,t4:4,total:15.00,occ:100.00,prod:77.98,nhppv:4.37},
+{d:10,rn:9,pn:4,na:1,t1:4,t2:27,t3:13,t4:1,total:15.00,occ:100.00,prod:69.64,nhppv:3.90},
+{d:11,rn:9,pn:2,na:3,t1:3,t2:25,t3:14,t4:3,total:15.00,occ:100.00,prod:74.80,nhppv:4.19},
+{d:12,rn:8,pn:2,na:2,t1:3,t2:18,t3:18,t4:1,total:13.33,occ:88.89,prod:78.30,nhppv:4.28},
+{d:13,rn:7,pn:1,na:2,t1:1,t2:14,t3:14,t4:0,total:9.67,occ:64.44,prod:68.45,nhppv:4.36},
+{d:14,rn:8,pn:2,na:1,t1:2,t2:14,t3:10,t4:0,total:8.67,occ:57.78,prod:51.02,nhppv:4.04},
+{d:15,rn:9,pn:3,na:1,t1:1,t2:13,t3:4,t4:2,total:6.67,occ:44.44,prod:34.67,nhppv:4.15},
+{d:16,rn:25,pn:9,na:3,t1:3,t2:49,t3:22,t4:5,total:26.33,occ:175.56,prod:49.02,nhppv:4.20},
+{d:17,rn:9,pn:2,na:3,t1:0,t2:24,t3:17,t4:3,total:14.67,occ:97.78,prod:79.37,nhppv:4.55},
+{d:18,rn:9,pn:2,na:3,t1:9,t2:24,t3:9,t4:2,total:14.67,occ:97.78,prod:60.71,nhppv:3.48},
+{d:19,rn:8,pn:1,na:2,t1:4,t2:23,t3:13,t4:3,total:14.33,occ:95.56,prod:85.76,nhppv:4.10},
+{d:20,rn:8,pn:1,na:2,t1:4,t2:23,t3:13,t4:3,total:14.33,occ:95.56,prod:85.76,nhppv:4.10},
+{d:21,rn:8,pn:5,na:0,t1:4,t2:19,t3:12,t4:3,total:12.67,occ:84.44,prod:67.97,nhppv:4.13},
+{d:22,rn:9,pn:3,na:1,t1:5,t2:18,t3:12,t4:2,total:12.33,occ:82.22,prod:61.19,nhppv:3.96},
+{d:23,rn:9,pn:4,na:1,t1:2,t2:9,t3:22,t4:4,total:12.33,occ:82.22,prod:72.82,nhppv:4.96},
+{d:24,rn:9,pn:2,na:3,t1:2,t2:8,t3:23,t4:6,total:13.00,occ:86.67,prod:79.56,nhppv:5.14},
+{d:25,rn:9,pn:2,na:3,t1:6,t2:7,t3:17,t4:9,total:13.00,occ:86.67,prod:74.80,nhppv:4.83},
+{d:26,rn:9,pn:4,na:2,t1:1,t2:6,t3:23,t4:9,total:13.00,occ:86.67,prod:81.44,nhppv:5.53},
+{d:27,rn:8,pn:2,na:2,t1:2,t2:6,t3:25,t4:4,total:12.33,occ:82.22,prod:86.77,nhppv:5.12},
+{d:28,rn:8,pn:4,na:1,t1:2,t2:8,t3:27,t4:0,total:12.33,occ:82.22,prod:76.84,nhppv:4.80},
+{d:29,rn:9,pn:3,na:1,t1:4,t2:9,t3:17,t4:10,total:13.33,occ:88.89,prod:84.38,nhppv:5.05},
+{d:30,rn:6,pn:1,na:2,t1:1,t2:8,t3:9,t4:6,total:8.00,occ:53.33,prod:75.09,nhppv:5.13},
+];
+
+const avg = arr => arr.reduce((a,b)=>a+b,0)/arr.length;
+document.getElementById('kpi-occ').textContent = avg(days.map(d=>d.occ)).toFixed(1) + '%';
+document.getElementById('kpi-pt').textContent = avg(days.map(d=>d.total)).toFixed(1);
+document.getElementById('kpi-prod').textContent = avg(days.map(d=>d.prod)).toFixed(1) + '%';
+document.getElementById('kpi-nhppv').textContent = avg(days.map(d=>d.nhppv)).toFixed(2);
+
+new Chart(document.getElementById('occChart'), {
+  type: 'line',
+  data: {
+    labels: days.map(d=>d.d),
+    datasets: [{
+      data: days.map(d=>d.occ),
+      borderColor: '#2a78d6',
+      backgroundColor: 'rgba(42,120,214,0.1)',
+      fill: true,
+      tension: 0.3,
+      pointRadius: 2,
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+      y: { grid: { color: '#e1e0d9' }, ticks: { callback: v => v + '%' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('typeChart'), {
+  type: 'bar',
+  data: {
+    labels: days.map(d=>d.d),
+    datasets: [
+      { label: 'ประเภท 1', data: days.map(d=>d.t1), backgroundColor: '#2a78d6', stack: 's' },
+      { label: 'ประเภท 2', data: days.map(d=>d.t2), backgroundColor: '#1baf7a', stack: 's' },
+      { label: 'ประเภท 3', data: days.map(d=>d.t3), backgroundColor: '#eda100', stack: 's' },
+      { label: 'ประเภท 4', data: days.map(d=>d.t4), backgroundColor: '#e34948', stack: 's' },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+      y: { stacked: true, grid: { color: '#e1e0d9' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('prodChart'), {
+  type: 'line',
+  data: {
+    labels: days.map(d=>d.d),
+    datasets: [{
+      data: days.map(d=>d.prod),
+      borderColor: '#e34948',
+      backgroundColor: 'rgba(227,73,72,0.08)',
+      fill: true,
+      tension: 0.3,
+      pointRadius: 2,
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+      y: { grid: { color: '#e1e0d9' }, ticks: { callback: v => v + '%' } }
+    }
+  }
+});
+</script>
